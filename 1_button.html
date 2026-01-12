@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Button with Arrow</title>
+
+<style>
+  body {
+    background: #f3f3f3;
+    font-family: Arial, sans-serif;
+    padding: 40px;
+  }
+
+  .doctor-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 22px;
+    background: white;
+    border-radius: 40px;
+    width: fit-content;
+    font-size: 17px;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+  }
+
+  .doctor-btn:hover {
+    background: #f0f7fc;
+  }
+
+  .arrow-circle {
+    width: 38px;
+    height: 38px;
+    background: #d9e6ee;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+  }
+
+  .arrow {
+    width: 16px;
+    height: 2px;
+    background: black;
+    position: relative;
+    transition: 0.3s;
+  }
+
+  .arrow::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid black;
+    border-right: 2px solid black;
+    position: absolute;
+    right: -2px;
+    top: -3px;
+    transform: rotate(45deg);
+  }
+
+
+  /* Hover animation */
+  .doctor-btn:hover .arrow {
+    transform: rotate(45deg);
+  }
+</style>
+
+</head>
+<body>
+
+<button class="doctor-btn" id="doctorButton">
+  <span>Find a doctor</span>
+
+  <div class="arrow-circle">
+    <div class="arrow"></div>
+  </div>
+</button>
+
+<script>
+  // Example JS action
+  document.getElementById("doctorButton").addEventListener("click", function () {
+    alert("Button clicked: Find a doctor");
+  });
+</script>
+
+</body>
+</html>
